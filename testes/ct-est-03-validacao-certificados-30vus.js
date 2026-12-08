@@ -67,29 +67,20 @@ export default function (data) {
   const payload = pickCertData(res);
   const hasEventTitle = Boolean(
     payload?.event?.title ||
-      payload?.event?.titulo ||
-      payload?.eventTitle ||
-      payload?.event_title ||
-      payload?.tituloEvento ||
+      payload?.eventName ||
+      payload?.parentEventTitle ||
       payload?.title
   );
   const hasWorkload =
-    (payload?.workload ??
+    (payload?.duration ??
+      payload?.event?.duration ??
+      payload?.workload ??
       payload?.workloadHours ??
-      payload?.workload_hours ??
-      payload?.cargaHoraria ??
-      payload?.carga_horaria ??
-      payload?.hours ??
-      payload?.event?.workload ??
-      payload?.event?.workloadHours ??
-      payload?.event?.cargaHoraria) !== undefined;
+      payload?.cargaHoraria) !== undefined;
   const hasIssuedAt = Boolean(
     payload?.issuedAt ||
-      payload?.issued_at ||
-      payload?.dataEmissao ||
-      payload?.data_emissao ||
-      payload?.createdAt ||
-      payload?.created_at
+      payload?.event?.issueAt ||
+      payload?.createdAt
   );
 
   check(res, {

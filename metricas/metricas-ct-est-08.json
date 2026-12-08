@@ -1,0 +1,157 @@
+{
+    "metrics": {
+        "status_5xx_erro_servidor": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "data_received": {
+            "count": 8339,
+            "rate": 30487.448194370918
+        },
+        "checks": {
+            "passes": 20,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_receiving": {
+            "min": 0,
+            "med": 0.3007,
+            "max": 2.1933,
+            "p(90)": 0.9125200000000001,
+            "p(95)": 1.442999999999998,
+            "avg": 0.4624615384615384
+        },
+        "status_2xx_sucesso": {
+            "count": 1,
+            "rate": 3.6560076980898093
+        },
+        "iterations": {
+            "count": 10,
+            "rate": 36.56007698089809
+        },
+        "iteration_duration": {
+            "min": 99.6272,
+            "med": 108.87295,
+            "max": 110.3973,
+            "p(90)": 110.0814,
+            "p(95)": 110.23935,
+            "avg": 107.38957
+        },
+        "http_req_duration": {
+            "max": 106.7836,
+            "p(90)": 105.94562,
+            "p(95)": 106.30186,
+            "avg": 91.77436153846155,
+            "min": 26.3505,
+            "med": 104.7498
+        },
+        "http_req_connecting": {
+            "max": 3.8913,
+            "p(90)": 3.32444,
+            "p(95)": 3.566699999999999,
+            "avg": 2.5530230769230764,
+            "min": 0,
+            "med": 3.0722
+        },
+        "http_reqs": {
+            "count": 13,
+            "rate": 47.528100075167515
+        },
+        "http_req_waiting": {
+            "avg": 91.22683076923077,
+            "min": 25.5591,
+            "med": 104.2383,
+            "max": 106.345,
+            "p(90)": 105.66474000000001,
+            "p(95)": 106.00912
+        },
+        "data_sent": {
+            "count": 12474,
+            "rate": 45605.04002597228
+        },
+        "status_4xx_outros": {
+            "count": 9,
+            "rate": 32.90406928280828
+        },
+        "http_req_blocked": {
+            "p(90)": 4.06434,
+            "p(95)": 4.1076,
+            "avg": 2.858192307692308,
+            "min": 0,
+            "med": 3.1033,
+            "max": 4.1076
+        },
+        "http_req_sending": {
+            "avg": 0.08506923076923076,
+            "min": 0,
+            "med": 0,
+            "max": 0.5743,
+            "p(90)": 0.4132200000000003,
+            "p(95)": 0.5366199999999999
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 104.7498,
+            "max": 106.7836,
+            "p(90)": 105.94562,
+            "p(95)": 106.30186,
+            "avg": 91.77436153846155,
+            "min": 26.3505
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "duplicidade_aceitas": {
+            "count": 1,
+            "rate": 3.6560076980898093,
+            "thresholds": {
+                "count==1": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 13,
+            "value": 0
+        },
+        "duplicidade_recusadas": {
+            "count": 9,
+            "rate": 32.90406928280828,
+            "thresholds": {
+                "count==9": false
+            }
+        }
+    },
+    "setup_data": {
+        "eventId": "evt_B4TBvZ3HLniAjEuAanhAVR4TwVaaXT23",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiIwLjAuMC4wOjMzMzMiLCJzdWIiOnsiaWQiOiJ1c3JfNW92MVFtZXNYTDlKcWUxZ1p3aEUzUUhCVmhIWlpKeEEiLCJyb2xlIjoicGFydGljaXBhbnQifSwiYXVkIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9hdWRpZW5jZSIsImV4cCI6MTc5NzM1NzE3OSwibmJmIjoxNzk2NzUyMzc5LCJpYXQiOjE3OTY3NTIzNzksImp0aSI6Imp3dF85WTRQc2R4TTU5cjJCS0RNbWNuNnlHN0Q0UHhYUEd6eSJ9.PYvDmp45spLe5YUOp_Cmy7t3MXEp88-0890xxGn_Hkw"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "CT-EST-08 resposta controlada (200/201 ou 400/409)": {
+                "passes": 10,
+                "fails": 0,
+                "name": "CT-EST-08 resposta controlada (200/201 ou 400/409)",
+                "path": "::CT-EST-08 resposta controlada (200/201 ou 400/409)",
+                "id": "b850d5e0cd7d4b7e1b3dfc8c70e8a241"
+            },
+            "CT-EST-08 zero erro interno (5xx)": {
+                "path": "::CT-EST-08 zero erro interno (5xx)",
+                "id": "87645129473ec448dd7260203875ccc8",
+                "passes": 10,
+                "fails": 0,
+                "name": "CT-EST-08 zero erro interno (5xx)"
+            }
+        }
+    }
+}

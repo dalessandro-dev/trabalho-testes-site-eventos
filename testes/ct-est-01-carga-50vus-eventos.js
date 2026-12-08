@@ -84,10 +84,10 @@ export default function (data) {
       r.status === 200 && onlyPublicEvents(r),
   });
 
-  // 2. Listagem pública com busca textual
+  // 2. Listagem pública com busca textual (parâmetro oficial: q)
   const resSearch = http.get(
     `${BASE_URL}${ROUTES.eventsQuery({
-      search: data.searchTerm,
+      q: data.searchTerm,
       page: 1,
       perPage: 10,
     })}`,

@@ -25,9 +25,12 @@ import {
   SUMMARY_TREND_STATS,
   authHeaders,
   checkinBody,
+  createTestEvent,
   discoverEventId,
+  generatePresenceToken,
   getSyntheticUser,
   login,
+  registrationBody,
   trackStatus,
 } from "./config.js";
 
@@ -54,13 +57,6 @@ export const options = {
 };
 
 export function setup() {
-  const checkinToken = __ENV.CHECKIN_TOKEN || "";
-  if (!checkinToken) {
-    throw new Error(
-      "[CT-EST-10] Informe o token de presença vigente via -e CHECKIN_TOKEN=<token>."
-    );
-  }
-  const eventId = discoverEventId("EVENT_ID");
   const fallbackUser = getSyntheticUser(Number(__ENV.USER_INDEX || 1));
   const email = __ENV.PART_EMAIL || fallbackUser.email;
   const pass = __ENV.PART_PASS || fallbackUser.password;
@@ -74,6 +70,48 @@ export function setup() {
       `[CT-EST-10] Falha ao autenticar participante ${email} no setup (HTTP ${res.status}).`
     );
   }
+
+  let eventId = __ENV.EVENT_ID ? String(__ENV.EVENT_ID) : "";
+  let checkinToken = __ENV.CHECKIN_TOKEN || "";
+
+  if ((!eventId || !checkinToken) && __ENV.ORG_EMAIL && __ENV.ORG_PASS) {
+    const orgAuth = login(__ENV.ORG_EMAIL, __ENV.ORG_PASS, {
+      track: false,
+      tags: { req_type: "setup" },
+    });
+    if (!orgAuth.token) {
+      throw new Error(
+        `[CT-EST-10] Falha ao autenticar organizador ${__ENV.ORG_EMAIL} (HTTP ${orgAuth.res.status}).`
+      );
+    }
+
+    if (!eventId) {
+      eventId = createTestEvent(orgAuth.token, {
+        title: `Checkin Duplicado ${String(Date.now()).slice(-6)}`,
+        capacity: 30,
+        capacityExtern: 0,
+      });
+
+      http.post(
+        `${BASE_URL}${ROUTES.eventRegister(eventId)}`,
+        registrationBody(eventId),
+        authHeaders(token, { tags: { req_type: "setup" } })
+      );
+    }
+
+    if (!checkinToken) {
+      checkinToken = generatePresenceToken(orgAuth.token, eventId);
+    }
+  } else if (!eventId) {
+    eventId = discoverEventId("EVENT_ID");
+  }
+
+  if (!checkinToken) {
+    throw new Error(
+      "[CT-EST-10] Informe -e CHECKIN_TOKEN=<token> ou -e ORG_EMAIL=... -e ORG_PASS=... para preparar automaticamente."
+    );
+  }
+
   return { eventId, checkinToken, token };
 }
 

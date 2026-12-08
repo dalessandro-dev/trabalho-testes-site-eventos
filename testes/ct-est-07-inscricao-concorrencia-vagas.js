@@ -26,7 +26,9 @@ import {
   SUMMARY_TREND_STATS,
   authHeaders,
   batchLoginUsers,
+  createTestEvent,
   discoverEventId,
+  login,
   registrationBody,
   trackStatus,
 } from "./config.js";
@@ -60,7 +62,26 @@ export const options = {
 };
 
 export function setup() {
-  const eventId = discoverEventId("EVENT_ID");
+  let eventId = __ENV.EVENT_ID ? String(__ENV.EVENT_ID) : "";
+  if (!eventId && __ENV.ORG_EMAIL && __ENV.ORG_PASS) {
+    const orgAuth = login(__ENV.ORG_EMAIL, __ENV.ORG_PASS, {
+      track: false,
+      tags: { req_type: "setup" },
+    });
+    if (!orgAuth.token) {
+      throw new Error(
+        `[CT-EST-07] Falha ao autenticar organizador ${__ENV.ORG_EMAIL} (HTTP ${orgAuth.res.status}).`
+      );
+    }
+    eventId = createTestEvent(orgAuth.token, {
+      title: `Disputa ${MAX_SEATS} Vagas ${String(Date.now()).slice(-6)}`,
+      capacity: MAX_SEATS,
+      capacityExtern: 0,
+    });
+  } else if (!eventId) {
+    eventId = discoverEventId("EVENT_ID");
+  }
+
   const startIndex = Number(__ENV.USER_START_INDEX || 1);
   const tokens = batchLoginUsers(TOTAL_VUS, startIndex);
   return { eventId, tokens };

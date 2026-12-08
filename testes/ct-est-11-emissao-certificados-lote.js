@@ -25,8 +25,12 @@ import {
   ROUTES,
   SUMMARY_TREND_STATS,
   authHeaders,
-  discoverEventId,
+  batchLoginUsers,
+  checkinBody,
+  createTestEvent,
+  generatePresenceToken,
   login,
+  registrationBody,
   trackStatus,
 } from "./config.js";
 
@@ -35,6 +39,7 @@ const batchDuration = new Trend("emissao_lote_duration", true);
 
 export const options = {
   summaryTrendStats: SUMMARY_TREND_STATS,
+  setupTimeout: "3m",
   scenarios: {
     leituras_paralelas: {
       executor: "constant-vus",
@@ -66,17 +71,57 @@ export function setup() {
       "[CT-EST-11] Informe as credenciais do organizador via -e ORG_EMAIL=... -e ORG_PASS=..."
     );
   }
-  const eventId = discoverEventId("EVENT_ID");
-  const { res, token } = login(__ENV.ORG_EMAIL, __ENV.ORG_PASS, {
+  const { res, token: orgToken } = login(__ENV.ORG_EMAIL, __ENV.ORG_PASS, {
     track: false,
     tags: { req_type: "setup" },
   });
-  if (!token) {
+  if (!orgToken) {
     throw new Error(
       `[CT-EST-11] Falha ao autenticar organizador no setup (HTTP ${res.status}).`
     );
   }
-  return { eventId, orgToken: token };
+
+  let eventId = __ENV.EVENT_ID ? String(__ENV.EVENT_ID) : "";
+  if (!eventId) {
+    // Cria um evento novo, inscreve e confirma presença de 50 participantes automaticamente
+    eventId = createTestEvent(orgToken, {
+      title: `Certificados Lote ${String(Date.now()).slice(-6)}`,
+      capacity: EXPECTED_CERTIFICATES,
+      capacityExtern: 0,
+      status: "published",
+    });
+
+    const presenceToken = generatePresenceToken(orgToken, eventId);
+    const startIndex = Number(__ENV.USER_START_INDEX || 1);
+    const userTokens = batchLoginUsers(EXPECTED_CERTIFICATES, startIndex);
+
+    const chunkSize = 10;
+    for (let i = 0; i < userTokens.length; i += chunkSize) {
+      const slice = userTokens.slice(i, i + chunkSize).filter(Boolean);
+      http.batch(
+        slice.map((tk) => [
+          "POST",
+          `${BASE_URL}${ROUTES.eventRegister(eventId)}`,
+          registrationBody(eventId),
+          authHeaders(tk, { tags: { req_type: "setup" } }),
+        ])
+      );
+      http.batch(
+        slice.map((tk) => [
+          "POST",
+          `${BASE_URL}${ROUTES.checkin(eventId)}`,
+          checkinBody(eventId, presenceToken),
+          authHeaders(tk, { tags: { req_type: "setup" } }),
+        ])
+      );
+    }
+
+    console.log(
+      `[CT-EST-11 SETUP] Evento ${eventId} preparado com ${EXPECTED_CERTIFICATES} inscrições e presenças confirmadas.`
+    );
+  }
+
+  return { eventId, orgToken };
 }
 
 function inspectBatchCertificates(res) {

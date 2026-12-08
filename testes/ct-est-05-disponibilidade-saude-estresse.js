@@ -73,7 +73,7 @@ export function monitorHealth() {
     hasHealthTimestamp = Boolean(body?.timestamp);
   } catch {
     isHealthy = Boolean(
-      resHealth.body && resHealth.body.toLowerCase().includes("healthy")
+      resHealth.body && resHealth.body.toLowerCase().includes("healthy"),
     );
   }
 
@@ -91,7 +91,9 @@ export function monitorHealth() {
   let hasApiMeta = false;
   try {
     const apiBody = resApi.json();
-    hasApiMeta = Boolean(apiBody?.message && apiBody?.status && apiBody?.timestamp);
+    hasApiMeta = Boolean(
+      apiBody?.message && apiBody?.status && apiBody?.timestamp,
+    );
   } catch {
     hasApiMeta = false;
   }

@@ -24,6 +24,7 @@ import {
   ROUTES,
   SUMMARY_TREND_STATS,
   authHeaders,
+  createTestEvent,
   discoverEventId,
   getSyntheticUser,
   login,
@@ -54,7 +55,26 @@ export const options = {
 };
 
 export function setup() {
-  const eventId = discoverEventId("EVENT_ID");
+  let eventId = __ENV.EVENT_ID ? String(__ENV.EVENT_ID) : "";
+  if (!eventId && __ENV.ORG_EMAIL && __ENV.ORG_PASS) {
+    const orgAuth = login(__ENV.ORG_EMAIL, __ENV.ORG_PASS, {
+      track: false,
+      tags: { req_type: "setup" },
+    });
+    if (!orgAuth.token) {
+      throw new Error(
+        `[CT-EST-08] Falha ao autenticar organizador ${__ENV.ORG_EMAIL} (HTTP ${orgAuth.res.status}).`
+      );
+    }
+    eventId = createTestEvent(orgAuth.token, {
+      title: `Duplicidade ${String(Date.now()).slice(-6)}`,
+      capacity: 30,
+      capacityExtern: 0,
+    });
+  } else if (!eventId) {
+    eventId = discoverEventId("EVENT_ID");
+  }
+
   const fallbackUser = getSyntheticUser(Number(__ENV.USER_INDEX || 1));
   const email = __ENV.PART_EMAIL || fallbackUser.email;
   const pass = __ENV.PART_PASS || fallbackUser.password;

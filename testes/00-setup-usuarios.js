@@ -40,7 +40,7 @@ export function setup() {
     "Critério de Entrada: GET /health retorna 200": (r) => r.status === 200,
   });
   const okApi = check(resApi, {
-    "Critério de Entrada: GET /api retorna 200": (r) => r.status === 200,
+    "Critério de Entrada: GET /api/v1 retorna 200": (r) => r.status === 200,
   });
 
   if (!okHealth || !okApi) {

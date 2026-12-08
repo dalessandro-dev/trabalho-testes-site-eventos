@@ -1,0 +1,173 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 3.6833636257069977,
+            "min": 0,
+            "med": 0,
+            "max": 1393.6997,
+            "p(90)": 4.51838,
+            "p(95)": 12.00029
+        },
+        "data_received": {
+            "count": 54820536,
+            "rate": 911937.5898240178
+        },
+        "vus_max": {
+            "value": 150,
+            "min": 150,
+            "max": 150
+        },
+        "status_4xx_outros": {
+            "count": 911,
+            "rate": 15.15445132330848
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "status_429_rate_limit": {
+            "count": 911,
+            "rate": 15.15445132330848,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "data_sent": {
+            "rate": 55060.57982767263,
+            "count": 3309931
+        },
+        "status_2xx_sucesso": {
+            "count": 4995,
+            "rate": 83.09164035118097,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "iteration_duration": {
+            "min": 8.6412,
+            "med": 72.5195,
+            "max": 5338.3592,
+            "p(90)": 283.7469,
+            "p(95)": 457.1794599999999,
+            "avg": 139.8539013480645
+        },
+        "vus": {
+            "min": 12,
+            "max": 147,
+            "value": 74
+        },
+        "iterations": {
+            "count": 34123,
+            "rate": 567.6348435842539
+        },
+        "http_req_failed": {
+            "passes": 28217,
+            "fails": 5906,
+            "value": 0.8269202590628022
+        },
+        "http_reqs": {
+            "count": 34123,
+            "rate": 567.6348435842539
+        },
+        "http_req_blocked": {
+            "avg": 1.4473634996922906,
+            "min": 0,
+            "med": 0,
+            "max": 2737.6539,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "status_5xx_erro_servidor": {
+            "count": 28217,
+            "rate": 469.38875190976444,
+            "thresholds": {
+                "count==0": true
+            }
+        },
+        "http_req_waiting": {
+            "med": 63.1255,
+            "max": 3167.0762,
+            "p(90)": 235.66773999999998,
+            "p(95)": 426.10618999999986,
+            "avg": 123.6917250886504,
+            "min": 8.3551
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(90)": 787.37865,
+            "p(95)": 1203.727875,
+            "avg": 309.8348111242805,
+            "min": 10.9971,
+            "med": 118.54585,
+            "max": 3264.0378
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 1.3903046596137505,
+            "min": 0,
+            "med": 0,
+            "max": 2737.6539
+        },
+        "http_req_duration": {
+            "p(90)": 249.18092,
+            "p(95)": 436.8300499999998,
+            "avg": 127.77751772704747,
+            "min": 8.3551,
+            "med": 64.9391,
+            "max": 3264.0378
+        },
+        "checks": {
+            "passes": 23624,
+            "fails": 112868,
+            "value": 0.17307974093719777
+        },
+        "http_req_sending": {
+            "avg": 0.4024290126893885,
+            "min": 0,
+            "med": 0,
+            "max": 353.1924,
+            "p(90)": 0,
+            "p(95)": 0.9997
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "CT-EST-04 retornou HTTP 200 ou 429 (sem 5xx)": {
+                "name": "CT-EST-04 retornou HTTP 200 ou 429 (sem 5xx)",
+                "path": "::CT-EST-04 retornou HTTP 200 ou 429 (sem 5xx)",
+                "id": "9cc231d7ec6008c18be97027ba71df72",
+                "passes": 5906,
+                "fails": 28217
+            },
+            "CT-EST-04 cabeçalho RateLimit-Limit presente": {
+                "name": "CT-EST-04 cabeçalho RateLimit-Limit presente",
+                "path": "::CT-EST-04 cabeçalho RateLimit-Limit presente",
+                "id": "fca6e1cec2f982cc8d354fec6a5215ec",
+                "passes": 5906,
+                "fails": 28217
+            },
+            "CT-EST-04 cabeçalho RateLimit-Remaining presente": {
+                "passes": 5906,
+                "fails": 28217,
+                "name": "CT-EST-04 cabeçalho RateLimit-Remaining presente",
+                "path": "::CT-EST-04 cabeçalho RateLimit-Remaining presente",
+                "id": "5986016c7e8137672a9e89967d044f01"
+            },
+            "CT-EST-04 zero erro interno (5xx)": {
+                "path": "::CT-EST-04 zero erro interno (5xx)",
+                "id": "b239ec34b90359f726c0497a09290ce7",
+                "passes": 5906,
+                "fails": 28217,
+                "name": "CT-EST-04 zero erro interno (5xx)"
+            }
+        }
+    }
+}

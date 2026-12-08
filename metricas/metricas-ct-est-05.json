@@ -1,0 +1,192 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "avg": 14.125297258101071,
+            "min": 0,
+            "med": 0,
+            "max": 6124.6112,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "status_2xx_sucesso": {
+            "count": 13199,
+            "rate": 72.40136089523268
+        },
+        "data_sent": {
+            "count": 1283289,
+            "rate": 7039.311313120861
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_failed{scenario:monitoramento_saude}": {
+            "passes": 0,
+            "fails": 28,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "avg": 0.014003134677845764,
+            "min": 0,
+            "med": 0,
+            "max": 40.9626,
+            "p(90)": 0
+        },
+        "iterations": {
+            "count": 13225,
+            "rate": 72.543980440901
+        },
+        "status_5xx_erro_servidor": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_reqs": {
+            "count": 13239,
+            "rate": 72.62077558087624
+        },
+        "iteration_duration": {
+            "min": 510.0531,
+            "med": 567.4627,
+            "max": 60502.7672,
+            "p(90)": 3523.2749800000024,
+            "p(95)": 6455.881379999989,
+            "avg": 1844.4771786087053
+        },
+        "vus": {
+            "min": 1,
+            "max": 201,
+            "value": 1
+        },
+        "http_req_failed": {
+            "passes": 40,
+            "fails": 13199,
+            "value": 0.003021376236875897
+        },
+        "http_req_blocked": {
+            "max": 6124.6112,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 14.130142072664096,
+            "min": 0,
+            "med": 0
+        },
+        "checks": {
+            "passes": 13253,
+            "fails": 28,
+            "value": 0.9978917250207062
+        },
+        "http_req_waiting": {
+            "avg": 781.1850515975525,
+            "min": 0,
+            "med": 61.3833,
+            "max": 60001.2237,
+            "p(90)": 2142.751100000001,
+            "p(95)": 4181.873049999999
+        },
+        "data_received": {
+            "count": 111010475,
+            "rate": 608933.2118816732
+        },
+        "http_req_duration": {
+            "max": 60001.2237,
+            "p(90)": 2790.999400000001,
+            "p(95)": 5814.8650699999425,
+            "avg": 1314.8573801193447,
+            "min": 0,
+            "med": 66.3191
+        },
+        "vus_max": {
+            "value": 201,
+            "min": 201,
+            "max": 201
+        },
+        "http_req_receiving": {
+            "avg": 533.6583253871135,
+            "min": 0,
+            "med": 3.2333,
+            "max": 57627.0926,
+            "p(90)": 56.00734000000002,
+            "p(95)": 757.6562199999997
+        },
+        "http_req_duration{scenario:monitoramento_saude}": {
+            "p(95)": 6972.530069999998,
+            "avg": 1508.4231678571425,
+            "min": 6.5823,
+            "med": 17.27635,
+            "max": 15934.5984,
+            "p(90)": 4608.071600000001,
+            "thresholds": {
+                "p(95)<1000": true
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 66.1907,
+            "max": 59448.2678,
+            "p(90)": 2637.1364000000053,
+            "p(95)": 5321.2763,
+            "avg": 1146.099981862263,
+            "min": 6.5823
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "CT-EST-05 GET /health retorna HTTP 200": {
+                "id": "77a1435a4c3a2204cbfe52d8f680ce51",
+                "passes": 14,
+                "fails": 0,
+                "name": "CT-EST-05 GET /health retorna HTTP 200",
+                "path": "::CT-EST-05 GET /health retorna HTTP 200"
+            },
+            "CT-EST-05 GET /health indica status healthy": {
+                "id": "af8e282cf65eb286caa84d4b0370159a",
+                "passes": 0,
+                "fails": 14,
+                "name": "CT-EST-05 GET /health indica status healthy",
+                "path": "::CT-EST-05 GET /health indica status healthy"
+            },
+            "CT-EST-05 GET /health retorna timestamp": {
+                "name": "CT-EST-05 GET /health retorna timestamp",
+                "path": "::CT-EST-05 GET /health retorna timestamp",
+                "id": "6b6862bb0abdcebeb99dfef05e2c2bc7",
+                "passes": 0,
+                "fails": 14
+            },
+            "CT-EST-05 carga de estresse sem erro 5xx": {
+                "name": "CT-EST-05 carga de estresse sem erro 5xx",
+                "path": "::CT-EST-05 carga de estresse sem erro 5xx",
+                "id": "ebf34f1c9c21480be4152fb3c29373a2",
+                "passes": 13211,
+                "fails": 0
+            },
+            "CT-EST-05 GET /api retorna HTTP 200": {
+                "id": "8c01a8ab7d2223090ae9058c23c5e94b",
+                "passes": 14,
+                "fails": 0,
+                "name": "CT-EST-05 GET /api retorna HTTP 200",
+                "path": "::CT-EST-05 GET /api retorna HTTP 200"
+            },
+            "CT-EST-05 GET /api retorna message, status e timestamp": {
+                "fails": 0,
+                "name": "CT-EST-05 GET /api retorna message, status e timestamp",
+                "path": "::CT-EST-05 GET /api retorna message, status e timestamp",
+                "id": "ab0179ea2f67e92651b76e06be43a96a",
+                "passes": 14
+            }
+        }
+    }
+}

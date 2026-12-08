@@ -71,6 +71,7 @@ function isConsistentReport(res) {
     if (!payload || typeof payload !== "object") return false;
 
     const rate =
+      payload.certificateIssuanceRate ??
       payload.certificationRate ??
       payload.certification_rate ??
       payload.taxaCertificacao ??
@@ -82,12 +83,13 @@ function isConsistentReport(res) {
 
     const totalFields = [
       payload.totalEvents,
+      payload.totalEnrolledIntern,
+      payload.totalEnrolledExtern,
+      payload.attendedRegistrations,
+      payload.participantCertificatesIssued,
       payload.totalRegistrations,
       payload.totalCertificates,
       payload.totalAttendance,
-      payload.registrations,
-      payload.certificates,
-      payload.attendances,
     ].filter((v) => typeof v === "number");
 
     if (totalFields.some((v) => Number.isNaN(v) || v < 0)) {

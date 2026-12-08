@@ -26,7 +26,11 @@ import {
   authHeaders,
   batchLoginUsers,
   checkinBody,
+  createTestEvent,
   discoverEventId,
+  generatePresenceToken,
+  login,
+  registrationBody,
   trackStatus,
 } from "./config.js";
 
@@ -57,15 +61,57 @@ export const options = {
 };
 
 export function setup() {
-  const checkinToken = __ENV.CHECKIN_TOKEN || "";
-  if (!checkinToken) {
-    throw new Error(
-      "[CT-EST-09] Informe o token de presença vigente via -e CHECKIN_TOKEN=<token>."
-    );
-  }
-  const eventId = discoverEventId("EVENT_ID");
   const startIndex = Number(__ENV.USER_START_INDEX || 1);
   const tokens = batchLoginUsers(TOTAL_PARTICIPANTS, startIndex);
+
+  let eventId = __ENV.EVENT_ID ? String(__ENV.EVENT_ID) : "";
+  let checkinToken = __ENV.CHECKIN_TOKEN || "";
+
+  if ((!eventId || !checkinToken) && __ENV.ORG_EMAIL && __ENV.ORG_PASS) {
+    const orgAuth = login(__ENV.ORG_EMAIL, __ENV.ORG_PASS, {
+      track: false,
+      tags: { req_type: "setup" },
+    });
+    if (!orgAuth.token) {
+      throw new Error(
+        `[CT-EST-09] Falha ao autenticar organizador ${__ENV.ORG_EMAIL} (HTTP ${orgAuth.res.status}).`
+      );
+    }
+
+    if (!eventId) {
+      eventId = createTestEvent(orgAuth.token, {
+        title: `Pico Checkin 50 ${String(Date.now()).slice(-6)}`,
+        capacity: TOTAL_PARTICIPANTS,
+        capacityExtern: 0,
+      });
+
+      const chunkSize = 10;
+      for (let i = 0; i < tokens.length; i += chunkSize) {
+        const slice = tokens.slice(i, i + chunkSize).filter(Boolean);
+        http.batch(
+          slice.map((tk) => [
+            "POST",
+            `${BASE_URL}${ROUTES.eventRegister(eventId)}`,
+            registrationBody(eventId),
+            authHeaders(tk, { tags: { req_type: "setup" } }),
+          ])
+        );
+      }
+    }
+
+    if (!checkinToken) {
+      checkinToken = generatePresenceToken(orgAuth.token, eventId);
+    }
+  } else if (!eventId) {
+    eventId = discoverEventId("EVENT_ID");
+  }
+
+  if (!checkinToken) {
+    throw new Error(
+      "[CT-EST-09] Informe -e CHECKIN_TOKEN=<token> ou -e ORG_EMAIL=... -e ORG_PASS=... para preparar automaticamente."
+    );
+  }
+
   return { eventId, checkinToken, tokens };
 }
 
