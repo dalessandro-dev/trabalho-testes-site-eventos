@@ -1,16 +1,11 @@
 import http from "k6/http";
 import { Counter } from "k6/metrics";
 
-// =============================================================================
-// 1. CONFIGURAÇÕES GERAIS E ROTAS DA API
-// =============================================================================
-
 export const BASE_URL = __ENV.BASE_URL || "http://10.0.9.211";
 export const API_PREFIX = __ENV.API_PREFIX || "/api/v1";
 export const GROUP = __ENV.GROUP || "01";
 export const STRESS_PASS = __ENV.STRESS_PASS || "TesteStress@2026";
 
-// Categorias e status oficiais (Documentação Técnica, Seções 1.3 e 8.2)
 export const EVENT_CATEGORIES = [
   "pet",
   "monitoria",
@@ -21,7 +16,6 @@ export const EVENT_CATEGORIES = [
 ];
 export const EVENT_PUBLIC_STATUSES = ["published", "cancelled", "finished"];
 
-// Estatísticas exigidas no Plano de Testes (Seção 7.5: média, p90 e p95)
 export const SUMMARY_TREND_STATS = ["avg", "min", "med", "max", "p(90)", "p(95)"];
 
 function buildQuery(basePath, params = {}) {
@@ -32,37 +26,28 @@ function buildQuery(basePath, params = {}) {
 }
 
 export const ROUTES = {
-  // Saúde
+
   health: `${API_PREFIX}/health`,
   apiRoot: API_PREFIX,
 
-  // Autenticação e Usuários
   register: `${API_PREFIX}/users`,
   login: `${API_PREFIX}/auth/sign-in`,
 
-  // Eventos
   eventsBase: `${API_PREFIX}/events`,
   eventsList: `${API_PREFIX}/events?page=1&perPage=50`,
   eventsQuery: (params = {}) => buildQuery(`${API_PREFIX}/events`, params),
   eventDetail: (id) => `${API_PREFIX}/events/${id}`,
 
-  // Inscrição e Auto Check-in
   eventRegister: (id) => `${API_PREFIX}/events/${id}/enroll`,
   rotateToken: (id) => `${API_PREFIX}/events/${id}/generate-presence-token`,
   checkin: (id) => `${API_PREFIX}/events/${id}/self-checkin`,
 
-  // Certificados
   issueCertificatesBatch: (id) => `${API_PREFIX}/events/${id}/certificates`,
   validateCert: (code) => `${API_PREFIX}/registrations/validate/${code}`,
 
-  // Relatórios Administrativos
   reportsSummary: `${API_PREFIX}/events/reports/summary`,
   reportsEvent: () => `${API_PREFIX}/events/reports/events-list`,
 };
-
-// =============================================================================
-// 2. MÉTRICAS DE STATUS HTTP
-// =============================================================================
 
 export const metric2xx = new Counter("status_2xx_sucesso");
 export const metric404 = new Counter("status_404_nao_encontrado");
@@ -76,10 +61,6 @@ export function trackStatus(res) {
   else if (res.status >= 400 && res.status < 500) metric4xxOther.add(1);
   else if (res.status >= 500) metric5xx.add(1);
 }
-
-// =============================================================================
-// 3. USUÁRIOS E AUTENTICAÇÃO
-// =============================================================================
 
 export function getSyntheticUser(index) {
   const num = String(index).padStart(4, "0");
@@ -182,10 +163,6 @@ export function batchLoginUsers(count, startIndex = 1) {
   return tokens;
 }
 
-// =============================================================================
-// 4. LEITURA DE RESPOSTAS DE EVENTOS
-// =============================================================================
-
 export function extractItems(res) {
   try {
     const body = res.json();
@@ -215,7 +192,7 @@ export function discoverEvents() {
   const eventIds = items.map((e) => e?.id).filter(Boolean).map(String);
   const first = items[0] || {};
   const rawTitle = first.title || "";
-
+  
   return {
     eventId: __ENV.EVENT_ID || eventIds[0] || "1",
     eventIds: eventIds.length > 0 ? eventIds : [__ENV.EVENT_ID || "1"],
@@ -231,10 +208,6 @@ export function discoverEventId(overrideEnvKey = "EVENT_ID") {
   if (__ENV.EVENT_ID) return String(__ENV.EVENT_ID);
   return discoverEvents().eventId;
 }
-
-// =============================================================================
-// 5. PREPARAÇÃO AUTOMÁTICA DE MASSA (SETUP)
-// =============================================================================
 
 export function registrationBody() {
   return JSON.stringify({});

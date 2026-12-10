@@ -1,21 +1,3 @@
-/**
- * CT-EST-01: Carga Progressiva até 50 VUs na Listagem Pública de Eventos
- * Requisitos: RNF-DES-01, RF-VI-01
- * Técnica: Análise de Valor Limite (BVA) | Prioridade: Alta
- *
- * Pré-condições:
- *   - Ambiente de homologação ativo
- *   - Pelo menos 5 eventos publicados (com subeventos) e 1 evento em rascunho na base
- *
- * Cenário no k6:
- *   - Alvo: GET /api/events (com busca, filtro por categoria e paginação)
- *   - Estágios: 0 -> 50 VUs (1m) | 50 VUs (2m) | 50 -> 0 VUs (30s)
- *
- * Thresholds:
- *   - HTTP 200 retornando apenas eventos públicos (sem expor rascunhos)
- *   - http_req_duration p(95) < 2000ms
- *   - http_req_failed < 1%
- */
 import http from "k6/http";
 import { check, sleep } from "k6";
 import {
@@ -71,7 +53,7 @@ function onlyPublicEvents(res) {
 }
 
 export default function (data) {
-  // 1. Listagem pública com paginação
+
   const page = (__ITER % 3) + 1;
   const resPaginated = http.get(
     `${BASE_URL}${ROUTES.eventsQuery({ page, perPage: 10 })}`,
@@ -84,7 +66,6 @@ export default function (data) {
       r.status === 200 && onlyPublicEvents(r),
   });
 
-  // 2. Listagem pública com busca textual (parâmetro oficial: q)
   const resSearch = http.get(
     `${BASE_URL}${ROUTES.eventsQuery({
       q: data.searchTerm,
@@ -100,7 +81,6 @@ export default function (data) {
       r.status === 200 && onlyPublicEvents(r),
   });
 
-  // 3. Listagem pública com filtro por categoria oficial (Seção 1.3 da doc)
   const selectedCategory =
     __ENV.EVENT_CATEGORY ||
     EVENT_CATEGORIES[__ITER % EVENT_CATEGORIES.length] ||

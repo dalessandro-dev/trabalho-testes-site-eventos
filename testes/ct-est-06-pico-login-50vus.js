@@ -1,20 +1,3 @@
-/**
- * CT-EST-06: Pico Simultâneo de Autenticação (Login)
- * Requisitos: RNF-DES-01, RF-PA-01
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Alta
- *
- * Pré-condições:
- *   - Lista de 50 usuários participantes ativos (e-mail e senha válidos) cadastrados em homologação
- *
- * Cenário no k6:
- *   - Alvo: POST /api/auth/login (cada VU utiliza uma credencial válida)
- *   - Estágios: 0 -> 50 VUs (15s) | 50 VUs (1m) | 50 -> 0 VUs (15s)
- *
- * Thresholds:
- *   - HTTP 200 com geração de token JWT e definição do cookie access_token
- *   - http_req_duration p(95) < 3000ms (considerando custo de hash da senha)
- *   - http_req_failed < 1%
- */
 import { check, sleep } from "k6";
 import {
   SUMMARY_TREND_STATS,
@@ -37,7 +20,7 @@ export const options = {
 };
 
 export default function () {
-  // Cada VU (1..50) utiliza uma credencial válida distinta da massa de 50 participantes
+
   const userIndex = ((__VU - 1) % 50) + 1;
   const synthetic = getSyntheticUser(userIndex);
   const email = __ENV.USE_SINGLE_USER === "true" && __ENV.PART_EMAIL

@@ -1,28 +1,11 @@
-# ==============================================================================
-# EXECUTOR DOS TESTES DE DESEMPENHO E ESTRESSE (k6)
-# Para rodar, abra o PowerShell nesta pasta e digite:  .\rodar-testes.ps1
-#
-# Estrutura de pastas:
-#   testes\      -> Scripts k6 (.js) e config.js
-#   relatorios\  -> Relatorios visuais (.html) gerados pelo Web Dashboard do k6
-#   metricas\    -> Metricas em JSON (.json) para o relatorio final
-# ==============================================================================
-
-# 1. CONFIGURACAO DO AMBIENTE DE HOMOLOGACAO
 $BASE_URL              = "http://10.0.9.211"
 $GROUP                 = "01"
 
-# Certificado valido (teste 3) e contas oficiais de teste (Grupo 01)
-# (Todos os eventos dos testes 7, 8, 9, 10 e 11 sao criados automaticamente!)
 $CERT_CODE             = "cert_yM6CsbGHjPnkevoCxMLU5Fen2KcPZZnw"
 $ORG_EMAIL             = "teste.organizador01@ufc.br"
 $ORG_PASS              = "zoci-midi-8776-vati"
 $ADMIN_EMAIL           = "teste.admin@ufc.br"
 $ADMIN_PASS            = "bure-romi-7449-luza"
-
-# ==============================================================================
-# NAO PRECISA MEXER DAQUI PARA BAIXO
-# ==============================================================================
 
 $DIR_TESTES     = "testes"
 $DIR_RELATORIOS = "relatorios"

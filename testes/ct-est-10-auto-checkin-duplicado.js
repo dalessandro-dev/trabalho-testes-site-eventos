@@ -1,21 +1,3 @@
-/**
- * CT-EST-10: Auto Check-in Duplicado sob Concorrência
- * Requisitos: RF-PA-05
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Baixa
- *
- * Pré-condições:
- *   - 1 participante inscrito no evento publicado (ainda sem presença registrada)
- *   - Token de presença vigente (-e CHECKIN_TOKEN=... -e EVENT_ID=...)
- *
- * Cenário no k6:
- *   - Alvo: endpoint de auto check-in por QR Code/token
- *   - Estágios: 10 VUs com o mesmo usuário enviando o mesmo token simultaneamente (1 iteração cada)
- *
- * Thresholds:
- *   - Apenas 1 requisição confirma a presença (HTTP 200)
- *   - As demais 9 são recusadas (HTTP 400/409), conforme regra do RF-PA-05
- *   - Zero erros HTTP 500
- */
 import http from "k6/http";
 import { check } from "k6";
 import { Counter } from "k6/metrics";

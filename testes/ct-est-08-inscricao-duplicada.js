@@ -1,21 +1,3 @@
-/**
- * CT-EST-08: Tentativa Simultânea de Inscrição Duplicada pelo Mesmo Usuário
- * Requisitos: RF-PA-03
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Média
- *
- * Pré-condições:
- *   - 1 participante autenticado ainda não inscrito no evento alvo
- *   - 1 evento publicado com inscrições abertas (-e EVENT_ID=...)
- *
- * Cenário no k6:
- *   - Alvo: endpoint de inscrição em evento
- *   - Estágios: 10 VUs usando o mesmo token de usuário disparando simultaneamente (1 iteração cada)
- *
- * Thresholds:
- *   - Apenas 1 requisição aceita (HTTP 201/200)
- *   - As demais 9 recusadas de forma controlada (HTTP 409/400)
- *   - Zero erros HTTP 500
- */
 import http from "k6/http";
 import { check } from "k6";
 import { Counter } from "k6/metrics";

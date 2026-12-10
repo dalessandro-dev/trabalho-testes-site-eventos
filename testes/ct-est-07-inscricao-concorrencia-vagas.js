@@ -1,22 +1,3 @@
-/**
- * CT-EST-07: Inscrição Simultânea em Evento Publicado (Concorrência de Vagas)
- * Requisitos: RF-PA-03, RNF-DES-01
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Alta
- *
- * Pré-condições:
- *   - 50 participantes autenticados (tokens JWT válidos)
- *   - 1 evento publicado com inscrições abertas e capacidade limitada a 30 vagas (-e EVENT_ID=...)
- *
- * Cenário no k6:
- *   - Alvo: endpoint de inscrição em evento (POST /api/events/:id/registrations ou override)
- *   - Estágios: 50 VUs disparando 1 requisição simultânea cada (per-vu-iterations, 1 iteração por VU)
- *
- * Thresholds:
- *   - Exatamente 30 inscrições confirmadas (HTTP 201/200)
- *   - Exatamente 20 recusadas de forma controlada por falta de vagas (HTTP 400/409)
- *   - Zero erros HTTP 500
- *   - http_req_duration p(95) < 3000ms
- */
 import http from "k6/http";
 import { check } from "k6";
 import { Counter } from "k6/metrics";

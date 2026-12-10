@@ -1,21 +1,3 @@
-/**
- * CT-EST-05: Disponibilidade dos Endpoints de Saúde Durante e Após Estresse
- * Requisitos: RNF-DIS-01
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Alta
- *
- * Pré-condições:
- *   - Ambiente de homologação ativo
- *
- * Cenário no k6 (dois cenários paralelos):
- *   1. estresse: GET /api/events com 200 VUs por 2 min
- *   2. monitoramento_saude: GET /health e GET /api com 1 VU a cada 10s durante os 2 min
- *      de estresse e por mais 1 min após o término (total 3 min)
- *
- * Thresholds:
- *   - GET /health retorna HTTP 200 (status: healthy) e GET /api retorna HTTP 200
- *   - Disponibilidade de 100% no cenário de monitoramento (http_req_failed == 0)
- *   - Tempo de resposta p(95) < 1000ms no monitoramento
- */
 import http from "k6/http";
 import { check, sleep } from "k6";
 import {
@@ -38,7 +20,7 @@ export const options = {
       executor: "constant-vus",
       exec: "monitorHealth",
       vus: 1,
-      duration: "3m", // 2 min durante o estresse + 1 min após o término
+      duration: "3m",
     },
   },
   thresholds: {

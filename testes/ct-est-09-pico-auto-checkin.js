@@ -1,21 +1,3 @@
-/**
- * CT-EST-09: Pico de Auto Check-in Simultâneo via Token / QR Code
- * Requisitos: RF-PA-05, RNF-DES-01
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Alta
- *
- * Pré-condições:
- *   - 50 participantes previamente inscritos no evento publicado (sem presença registrada)
- *   - Token de presença vigente gerado pelo organizador (-e CHECKIN_TOKEN=... -e EVENT_ID=...)
- *
- * Cenário no k6:
- *   - Alvo: endpoint de auto check-in por QR Code/token
- *   - Estágios: rampa rápida de 0 para 50 VUs em 10s; cada VU envia o check-in com o token vigente
- *
- * Thresholds:
- *   - Todos os 50 participantes têm a presença registrada com sucesso (HTTP 200)
- *   - http_req_duration p(95) < 2500ms
- *   - http_req_failed < 1%
- */
 import http from "k6/http";
 import { check, sleep } from "k6";
 import { Counter } from "k6/metrics";
@@ -115,7 +97,6 @@ export function setup() {
   return { eventId, checkinToken, tokens };
 }
 
-// Estado por VU: garante que cada um dos 50 participantes envie exatamente 1 check-in durante a rampa
 let alreadySent = false;
 
 export default function (data) {

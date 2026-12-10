@@ -1,20 +1,3 @@
-/**
- * CT-EST-04: Estresse Progressivo para Verificação do Rate Limiter
- * Requisitos: RNF-SEG-01
- * Técnica: Análise de Valor Limite (BVA) | Prioridade: Alta
- *
- * Pré-condições:
- *   - Ambiente de homologação ativo com o middleware hono-rate-limiter habilitado
- *
- * Cenário no k6:
- *   - Alvo: GET /api/v1/events com disparos contínuos a partir da mesma origem sem sleep
- *   - Estágios: rampa de 10 até 150 VUs em 1 min
- *
- * Thresholds:
- *   - Requisições dentro do limite retornam HTTP 200
- *   - Ao exceder o limite, retorna HTTP 429 Too Many Requests + cabeçalhos de limite
- *   - Zero ocorrências de erro interno (HTTP 500)
- */
 import http from "k6/http";
 import { check } from "k6";
 import { Counter } from "k6/metrics";
@@ -28,7 +11,6 @@ import {
 const metric429 = new Counter("status_429_rate_limit");
 let loggedFirst429 = false;
 
-// Tanto HTTP 200 (dentro do limite) quanto HTTP 429 (recusa esperada) são válidos aqui
 http.setResponseCallback(http.expectedStatuses(200, 429));
 
 export const options = {
@@ -62,7 +44,7 @@ function getHeader(res, candidates) {
 }
 
 export default function () {
-  // Disparos contínuos sem intervalo (sleep)
+
   const res = http.get(`${BASE_URL}${ROUTES.eventsList}`, {
     tags: { endpoint: "events_rate_limit" },
   });

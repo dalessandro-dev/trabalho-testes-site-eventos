@@ -1,20 +1,3 @@
-/**
- * CT-EST-03: Validação Pública de Certificados sob Carga Moderada
- * Requisitos: RNF-DES-01, RF-VI-02
- * Técnica: Particionamento de Equivalência (EP) | Prioridade: Média
- *
- * Pré-condições:
- *   - Pelo menos 1 certificado válido previamente emitido e seu código em mãos (-e CERT_CODE=...)
- *
- * Cenário no k6:
- *   - Alvo: GET /api/certificates/validate/:codigo
- *   - Estágios: 0 -> 30 VUs (30s) | 30 VUs (2m) | 30 -> 0 VUs (30s)
- *
- * Thresholds:
- *   - HTTP 200 contendo título do evento, carga horária e data de emissão
- *   - http_req_duration p(95) < 1500ms
- *   - http_req_failed < 1%
- */
 import http from "k6/http";
 import { check, sleep } from "k6";
 import {

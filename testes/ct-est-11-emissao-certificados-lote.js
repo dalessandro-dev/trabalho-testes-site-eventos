@@ -1,22 +1,3 @@
-/**
- * CT-EST-11: Emissão de Certificados em Lote sob Carga Paralela
- * Requisitos: RF-OR-08, RNF-DES-01
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Média
- *
- * Pré-condições:
- *   - 1 conta de organizador autenticada (-e ORG_EMAIL=... -e ORG_PASS=...)
- *   - Evento com 50 participantes com presença registrada e ainda sem certificado emitido (-e EVENT_ID=...)
- *
- * Cenário no k6 (dois cenários paralelos):
- *   1. emissao_lote: POST de emissão de certificados em lote pelo organizador
- *   2. leituras_paralelas: 20 VUs consultando GET /api/events por 1 min
- *
- * Thresholds:
- *   - Emissão conclui com HTTP 200/201 gerando exatamente 50 certificados sem duplicidade
- *   - Tempo da emissão em lote < 5000ms
- *   - Leituras paralelas com p(95) < 2000ms
- *   - http_req_failed < 1%
- */
 import http from "k6/http";
 import { check, sleep } from "k6";
 import { Trend } from "k6/metrics";
@@ -52,7 +33,7 @@ export const options = {
       exec: "runBatchIssue",
       vus: 1,
       iterations: 1,
-      startTime: "5s", // Executa enquanto as 20 VUs de leitura já estão ativas
+      startTime: "5s",
       maxDuration: "55s",
     },
   },
@@ -83,7 +64,7 @@ export function setup() {
 
   let eventId = __ENV.EVENT_ID ? String(__ENV.EVENT_ID) : "";
   if (!eventId) {
-    // Cria um evento novo, inscreve e confirma presença de 50 participantes automaticamente
+
     eventId = createTestEvent(orgToken, {
       title: `Certificados Lote ${String(Date.now()).slice(-6)}`,
       capacity: EXPECTED_CERTIFICATES,
@@ -169,7 +150,7 @@ function inspectBatchCertificates(res) {
       };
     }
   } catch {
-    // Resposta sem corpo JSON estruturado
+
   }
   return { checked: false, countMatches: true, uniqueOk: true, count: null };
 }

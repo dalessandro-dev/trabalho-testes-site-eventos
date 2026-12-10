@@ -1,21 +1,3 @@
-/**
- * CT-EST-12: Consulta de Relatórios Administrativos sob Carga Concorrente
- * Requisitos: RF-AD-03, RNF-DES-01
- * Técnica: Suposição de Erro (Error Guessing) | Prioridade: Média
- *
- * Pré-condições:
- *   - 1 conta de administrador autenticada (-e ADMIN_EMAIL=... -e ADMIN_PASS=...)
- *   - Base populada com eventos, subeventos, inscrições e certificados
- *
- * Cenário no k6:
- *   - Alvo: endpoints de relatório administrativo (GET /api/reports — resumo e métricas por evento)
- *   - Estágios: 0 -> 20 VUs (30s) | 20 VUs (2m) | 20 -> 0 VUs (30s)
- *
- * Thresholds:
- *   - Retorno HTTP 200 com totais e taxa de certificação consistentes
- *   - http_req_duration p(95) < 3000ms
- *   - http_req_failed < 1%
- */
 import http from "k6/http";
 import { check, sleep } from "k6";
 import {
@@ -107,7 +89,6 @@ export default function (data) {
     tags: { req_type: "reports" },
   });
 
-  // 1. Relatório administrativo geral (resumo)
   const resSummary = http.get(`${BASE_URL}${ROUTES.reportsSummary}`, {
     ...params,
     tags: { req_type: "reports", endpoint: "reports_summary" },
@@ -119,7 +100,6 @@ export default function (data) {
       r.status === 200 && isConsistentReport(r),
   });
 
-  // 2. Relatório de métricas por evento
   const eventId = data.eventIds[(__VU + __ITER) % data.eventIds.length];
   const resEventReport = http.get(`${BASE_URL}${ROUTES.reportsEvent(eventId)}`, {
     ...params,

@@ -9,7 +9,6 @@ import {
   trackStatus,
 } from "./config.js";
 
-// Seção 7.6 do Plano de Testes: 50 contas de participantes de teste
 const TOTAL_USERS = Number(__ENV.TOTAL_USERS || 50);
 
 export const options = {
@@ -28,7 +27,7 @@ export const options = {
 };
 
 export function setup() {
-  // Critério de Entrada (Seção 7.4): GET /health e GET /api respondendo HTTP 200
+
   const resHealth = http.get(`${BASE_URL}${ROUTES.health}`, {
     tags: { req_type: "entry_check" },
   });
